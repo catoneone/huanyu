@@ -1,0 +1,238 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta name="robots" content="noindex,nofollow,noarchive,nosnippet">
+    <meta name="referrer" content="no-referrer">
+    <link rel="stylesheet" href="atlas-6e560c7d2fe53dcf.css">
+    <link rel="preload" as="script" href="atlas-888e4486e44895ba.js">
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#0b1621" />
+    <title>寰宇纪 · 世界历史地图</title>
+    <link rel="icon" href="assets/mark.svg" />
+    <link rel="preload" id="baseimage" href="assets/relief.webp" as="image" />
+  </head>
+  <body class="atlas-boot">
+<style>
+  .atlas-boot{background:#0d1c29}
+  #atlas-init{position:fixed;z-index:2147483500;inset:0;background:radial-gradient(ellipse at center,#162f42,#0b1723 85%);display:grid;align-content:center;justify-items:center;color:#f2d19b;text-align:center;line-height:1.5;font-family:system-ui,sans-serif}
+  #atlas-init .atlas-banner{display:grid;justify-items:center;gap:10px}
+  #atlas-init img{width:74px;height:74px}
+  #atlas-init strong{font:600 34px/1.55 Georgia,"Songti SC","SimSun",serif;letter-spacing:.22em;text-indent:.22em}
+  #atlas-init small{font:13px Georgia,serif;letter-spacing:.22em}
+  #atlas-init progress{appearance:none;height:3px;display:block;width:min(65vw,300px);border:0;border-radius:5px;overflow:hidden;margin:32px auto 14px;background:#375264;color:#dfb270}
+  #atlas-init progress::-webkit-progress-bar{background:#375264}
+  #atlas-init progress::-webkit-progress-value{background:#dfb270;transition:width .22s}
+  #atlas-init progress::-moz-progress-bar{background:#dfb270}
+  #atlas-init span{font-size:14px;color:#c7d6de;letter-spacing:.04em}
+  #atlas-init button{margin:18px auto 0;padding:8px 25px;background:#ebc486;color:#0a1622;border:0;border-radius:7px;font:inherit;cursor:pointer}
+  #atlas-init button[hidden]{display:none}
+  #atlas-init.warming{inset:auto 50% 10px auto;transform:translateX(50%);width:max-content;max-width:92vw;padding:9px 15px 11px;border:1px solid #425767;border-radius:8px;box-shadow:0 3px 18px #0005;background:#0c1b29f5;pointer-events:none}
+  #atlas-init.warming .atlas-banner{display:none}
+  #atlas-init.warming progress{margin:0 auto 4px;width:min(64vw,230px)}
+  #atlas-init.warming span{font-size:13px}
+  #atlas-init.wait-detail{background:#091522dc}
+  #atlas-init.wait-detail .atlas-banner{display:none}
+</style>
+<div id="atlas-init" role="status" aria-live="polite">
+  <div class="atlas-banner"><img src="assets/mark.svg" alt=""><strong>寰宇纪</strong><small>ATLAS OF TIME</small></div>
+  <progress max="100" value="0" aria-label="加载进度"></progress>
+  <span>正在载入世界地图…</span>
+  <button type="button" hidden>重新加载</button>
+  <noscript>请启用 JavaScript 以浏览地图。</noscript>
+</div>
+
+    <header class="mast">
+      <div class="brand">
+        <img src="assets/mark.svg" alt="" />
+        <div>
+          <h1>寰宇纪</h1>
+          <span>ATLAS OF TIME</span>
+        </div>
+      </div>
+      <div class="search-area">
+        <label class="search"
+          ><i data-icon="search"></i
+          ><input
+            autocomplete="off"
+            id="query"
+            placeholder="搜索文明、地点、事件或年份"
+            aria-label="搜索文明、地点、事件或年份"
+            aria-controls="results" /><kbd>/</kbd
+          ><button type="button" id="clear" hidden aria-label="清除搜索"><i data-icon="close"></i></button
+        ></label>
+        <div class="popover" id="results" hidden></div>
+      </div>
+      <nav>
+        <button id="compare" aria-label="年代对比" aria-pressed="false">
+          <i data-icon="compare"></i><span>年代对比</span>
+        </button>
+        <div class="anchor">
+          <button id="layers" aria-label="图层" data-menu="layerMenu">
+            <i data-icon="layers"></i><span>图层</span><i data-icon="down"></i>
+          </button>
+          <div class="popover" id="layerMenu" hidden></div>
+        </div>
+        <button id="journal" aria-label="历史图志" aria-pressed="true">
+          <i data-icon="book"></i><span>历史图志</span>
+        </button>
+        <button id="language" aria-label="Switch to English" lang="en">EN</button>
+        <b class="rule"></b>
+        <button id="help" aria-label="使用说明和数据来源" title="使用说明和数据来源">
+          <i data-icon="info"></i>
+        </button>
+      </nav>
+    </header>
+    <main>
+      <section id="stage" aria-label="交互式世界历史地图">
+        <canvas
+          id="chart"
+          tabindex="0"
+          aria-label="世界地图，可拖动平移、滚轮缩放、点击地名或地区查看详情"
+        ></canvas>
+        <div class="fade"></div>
+        <div class="date anchor">
+          <button data-menu="dates" id="yearButton" aria-label="切换地图年代"></button>
+          <button id="mapYears"></button>
+          <div id="dates" class="popover" hidden></div>
+        </div>
+        <div class="map-tools">
+          <div class="anchor">
+            <button id="region" data-menu="regions" class="glass">
+              <i data-icon="globe"></i><span>世界全图</span><i data-icon="down"></i>
+            </button>
+            <div id="regions" class="popover" hidden></div>
+          </div>
+          <button class="glass" id="expand" title="全屏显示" aria-label="全屏显示">
+            <i data-icon="expand"></i>
+          </button>
+        </div>
+        <div id="comparison" hidden>
+          <div id="leftDate" class="anchor">
+            <button class="glass" data-menu="compareMenu"></button>
+            <div id="compareMenu" class="popover" hidden></div>
+          </div>
+          <button class="glass" id="endCompare" aria-label="结束对比"><i data-icon="close"></i></button>
+          <div
+            id="splitter"
+            tabindex="0"
+            role="slider"
+            aria-valuemin="5"
+            aria-valuemax="95"
+            aria-label="拖动查看两个年代"
+          >
+            <i data-icon="move"></i>
+            <span id="splitLabel" aria-hidden="true" hidden>
+              <span><small></small><b></b></span><span><small></small><b></b></span>
+            </span>
+          </div>
+        </div>
+        <div id="navTools">
+          <div class="glass zoom">
+            <button id="plus" title="放大" aria-label="放大"><i data-icon="plus"></i></button
+            ><button id="minus" title="缩小" aria-label="缩小"><i data-icon="minus"></i></button>
+          </div>
+          <button class="glass" id="home" title="恢复世界全图" aria-label="恢复世界全图">
+            <i data-icon="fit"></i>
+          </button>
+        </div>
+        <button id="localLevel" data-menu="localMenu" aria-controls="localMenu" aria-expanded="false" hidden></button>
+        <div id="localMenu" class="popover" hidden></div>
+        <div id="localSources" hidden></div>
+        <details id="settlementLevel" hidden>
+          <summary><i aria-hidden="true"></i><span></span></summary>
+          <div><p></p><a target="_blank" rel="noopener noreferrer" href="https://geoservice.dlr.de/web/datasets/wsf_evo"><small></small></a></div>
+        </details>
+        <details id="roadLevel" hidden>
+          <summary><i aria-hidden="true"></i><span></span></summary>
+          <div><p></p><small></small><a target="_blank" rel="noopener noreferrer" href="https://www.itiner-e.org/documentation">Itiner-e · 2024</a></div>
+        </details>
+        <details id="cityLevel" hidden>
+          <summary><i aria-hidden="true"></i><span></span></summary>
+          <div></div>
+        </details>
+        <div class="map-key">
+          <aside id="legend"></aside>
+          <div id="mapNote"></div>
+          <div id="scale"><span></span><em></em></div>
+        </div>
+        <div id="tip" hidden></div>
+        <div id="toast" hidden role="status"></div>
+        <button id="fold" aria-label="收起图志" title="收起图志"><i data-icon="right"></i></button>
+        <button id="mobileMapSize" class="glass" aria-controls="chart mobileJournal" aria-pressed="false">
+          <i data-icon="expand"></i>
+        </button>
+        <button id="mobileJournal">
+          <b class="illustration"></b><i data-icon="book"></i><span></span><i data-icon="up"></i>
+        </button>
+      </section>
+      <section id="reader" aria-label="历史图志">
+        <div id="cover">
+          <div class="painting"></div>
+          <div id="caption"></div>
+          <button id="archiveOpen" aria-haspopup="dialog" aria-controls="archive"><i data-icon="shelf"></i><span></span></button>
+          <button id="surprise"><i data-icon="spark"></i><span></span></button>
+          <button id="dismiss" aria-label="关闭图志"><i data-icon="close"></i></button>
+        </div>
+        <div id="intro"></div>
+        <div id="tabs"></div>
+        <div id="pages"></div>
+      </section>
+    </main>
+    <footer>
+      <div class="transport">
+        <button id="prev" aria-label="上一年" title="上一年代（←）"><i data-icon="prev"></i></button>
+        <button id="play" aria-label="播放时间轴" title="播放时间轴（空格）"><i data-icon="play"></i></button>
+        <button id="next" aria-label="下一年" title="下一年代（→）"><i data-icon="next"></i></button>
+        <div class="anchor play-method"><button id="speed" data-menu="playOptions"></button><div class="popover" id="playOptions" hidden></div></div>
+        </div>
+      <div id="time">
+        <div id="track" tabindex="0" role="slider" aria-label="时间轴，使用左右键逐年切换" aria-valuemin="0">
+          <div class="rail"></div>
+          <div id="density"></div><div id="ticks"></div>
+          <div id="needle"><span></span></div>
+          <div id="peek" hidden></div>
+        </div>
+        <div id="chapters"></div>
+      </div>
+      <div class="anchor range-control">
+        <button id="range" data-menu="rangeMenu"></button>
+        <div class="popover" id="rangeMenu" hidden></div>
+      </div>
+    </footer>
+    <dialog id="printViewer" aria-labelledby="printName"></dialog>
+    <dialog id="archive" aria-labelledby="archiveTitle"></dialog>
+    <dialog id="ratingFile" aria-labelledby="ratingFileTitle"></dialog>
+    <dialog id="mapIndex" aria-labelledby="mapIndexTitle">
+      <div class="dialog-title">
+        <h2 id="mapIndexTitle"></h2>
+        <button id="mapIndexClose"><i data-icon="close"></i></button>
+      </div>
+      <div id="mapIndexTabs"></div>
+      <label class="map-index-filter">
+        <i data-icon="search"></i>
+        <input id="mapIndexFilter" autocomplete="off" type="search" />
+        <span id="mapIndexCount" role="status"></span>
+      </label>
+      <p id="mapIndexHint"></p>
+      <div id="mapIndexResults"></div>
+    </dialog>
+    <dialog id="networkGuide" aria-labelledby="networkTitle"></dialog>
+    <dialog id="streetGuide" aria-labelledby="streetTitle">
+      <div class="dialog-title">
+        <h2 id="streetTitle"></h2>
+        <button id="streetClose"><i data-icon="close"></i></button>
+      </div>
+      <div class="instructions"></div>
+    </dialog>
+    <dialog id="about">
+      <div class="dialog-title">
+        <img src="assets/mark.svg" alt="" />
+        <h2>寰宇纪</h2>
+        <button aria-label="关闭说明" id="closeAbout"><i data-icon="close"></i></button>
+      </div>
+      <div class="instructions"></div>
+    </dialog>
+    <script src="load-efc1805e14d74989.js"></script>
+</body>
+</html>
