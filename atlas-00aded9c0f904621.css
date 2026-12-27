@@ -5347,6 +5347,7 @@ html[lang=en] .library-title h2{letter-spacing:0}
 .pin-compare{justify-content:center;width:100%;white-space:normal;padding:9px 4px;line-height:1.4;background:#143140;border:1px solid #796a4e}
 .pin-panel button:hover,.pin-panel button:focus-visible{background:#25546a}
 .details .pin-note{margin:12px 0;color:#a4bbc7;font-size:12px;line-height:1.6}
+.details .pin-register{overflow-wrap:anywhere}
 #chart{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none}
 @media(max-width:400px){.pin-pair input{letter-spacing:0;font-size:12px}.pin-pair button{padding:6px}}
 
@@ -5357,6 +5358,7 @@ html[lang=en] .library-title h2{letter-spacing:0}
   main.pointing #tabs{right:50px;padding-inline:15px 0;justify-content:space-between}
   main.pointing #tabs [data-pin-expand]{display:flex;width:34px;height:34px;align-self:center;flex:none;padding:6px;border:1px solid #ffffff2a;color:#f6dea7;background:#10212fa6}
   .pointing .details .detail-date,.pointing .details h3{display:none}
+  .pointing .details:has(.pin-info.active .pin-register) h3{display:block;font-size:16px;line-height:1.25;margin:5px 0;overflow-wrap:anywhere}
   .pointing .details{padding-top:3px}
   .pointing .pin-pair{margin-bottom:7px;padding-bottom:6px}
   .pointing .pin-info{margin-top:8px}
